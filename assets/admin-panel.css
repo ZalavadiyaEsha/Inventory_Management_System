@@ -1,0 +1,375 @@
+/* Light, application-style theme scoped to the admin workspace. */
+body:has(.admin-sidebar) {
+    --admin-bg: #f8fafc;
+    --admin-card: #ffffff;
+    --admin-line: #e2e8f0;
+    --admin-ink: #1e293b;
+    --admin-muted: #64748b;
+    --admin-blue: #2563eb;
+    --admin-shadow: 0 1px 3px rgba(15, 23, 42, .07);
+    /* Re-map common page-level legacy tokens so older admin views share this palette. */
+    --bg-primary: #f8fafc;
+    --bg-card: #ffffff;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --indigo: #2563eb;
+    --indigo-hover: #1d4ed8;
+    --indigo-btn: #2563eb;
+    --emerald: #16a34a;
+    --rose: #dc2626;
+    --amber: #d97706;
+    --sky: #0284c7;
+    --violet: #7c3aed;
+    --ims-text: #1e293b;
+    --ims-muted: #64748b;
+    --ims-border: #e2e8f0;
+    --ims-primary: #2563eb;
+    --ims-primary-hover: #1d4ed8;
+    --ims-surface: #ffffff;
+    --ims-surface-raised: #f1f5f9;
+    background: var(--admin-bg) !important;
+    color: var(--admin-ink) !important;
+    color-scheme: light;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    overflow-x: hidden;
+}
+
+body:has(.admin-sidebar) * { box-sizing: border-box; }
+body:has(.admin-sidebar) .admin-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: 252px !important;
+    height: 100vh !important;
+    min-width: 252px !important;
+    padding: 1.2rem .85rem !important;
+    display: flex !important;
+    flex-direction: column;
+    background: #172235 !important;
+    border: 0 !important;
+    color: #e2e8f0 !important;
+    z-index: 1300;
+}
+body:has(.admin-sidebar) .sidebar-brand {
+    gap: .75rem;
+    padding: .5rem .55rem 1.2rem;
+    margin-bottom: 1.3rem;
+    border-bottom: 1px solid rgba(226, 232, 240, .13);
+    text-decoration: none;
+}
+body:has(.admin-sidebar) .brand-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: white;
+    background: #2563eb;
+}
+body:has(.admin-sidebar) .brand-details { display: flex; flex-direction: column; }
+body:has(.admin-sidebar) .brand-title { color: #f8fafc; font-size: .9rem; font-weight: 700; }
+body:has(.admin-sidebar) .brand-subtitle { margin-top: .18rem; color: #9aa9bd; font-size: .7rem; }
+body:has(.admin-sidebar) .admin-sidebar nav { min-height: 0; flex: 1; overflow-y: auto; }
+body:has(.admin-sidebar) .sidebar-nav { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; }
+body:has(.admin-sidebar) .sidebar-section-label { padding: .7rem .72rem .25rem; color: #8392a8; font-size: .64rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+body:has(.admin-sidebar) .admin-sidebar .nav-item a,
+body:has(.admin-sidebar) .admin-sidebar .logout-link {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 42px;
+    padding: .62rem .72rem;
+    border-radius: 8px;
+    color: #b7c2d1;
+    font-size: .84rem;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+}
+body:has(.admin-sidebar) .admin-sidebar .nav-item a i,
+body:has(.admin-sidebar) .admin-sidebar .logout-link i { width: 18px; text-align: center; }
+body:has(.admin-sidebar) .admin-sidebar .nav-item a:hover { color: white; background: rgba(226, 232, 240, .08); }
+body:has(.admin-sidebar) .admin-sidebar .nav-item.active a { color: white; background: #263a59; box-shadow: inset 3px 0 #60a5fa; }
+body:has(.admin-sidebar) .admin-sidebar .sidebar-footer { margin-top: auto; padding-top: .8rem; border-top: 1px solid rgba(226, 232, 240, .13); }
+body:has(.admin-sidebar) .admin-sidebar .logout-link { color: #fca5a5; }
+body:has(.admin-sidebar) .admin-sidebar .logout-link:hover { background: rgba(248, 113, 113, .12); }
+
+body:has(.admin-sidebar) .top-header-bar {
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+    min-height: 68px;
+    margin: 0 0 0 252px !important;
+    padding: 0 2rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--admin-line) !important;
+    background: rgba(255,255,255,.96) !important;
+    box-shadow: 0 1px 2px rgba(15,23,42,.03);
+    backdrop-filter: none !important;
+}
+body:has(.admin-sidebar) .header-breadcrumb { color: var(--admin-muted) !important; font-size: .82rem; }
+body:has(.admin-sidebar) .header-breadcrumb strong { color: var(--admin-ink) !important; }
+body:has(.admin-sidebar) .user-avatar-badge { color: #1d4ed8 !important; background: #eff6ff !important; border: 1px solid #dbeafe !important; }
+body:has(.admin-sidebar) .header-profile-link { color: var(--admin-ink) !important; text-decoration: none; }
+body:has(.admin-sidebar) .header-logout-link { color: var(--admin-muted) !important; }
+body:has(.admin-sidebar) .sidebar-toggle { color: var(--admin-ink) !important; background: white !important; border: 1px solid var(--admin-line) !important; }
+
+body:has(.admin-sidebar) .main-wrapper,
+body:has(.admin-sidebar) .main-content,
+body:has(.admin-sidebar) .main-content-wrapper {
+    width: auto !important;
+    min-width: 0 !important;
+    height: calc(100vh - 68px);
+    min-height: 0;
+    margin: 0 0 0 252px !important;
+    padding: 1.75rem 2rem 2.5rem !important;
+    color: var(--admin-ink) !important;
+    background: var(--admin-bg) !important;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+body:has(.admin-sidebar) h1, body:has(.admin-sidebar) h2, body:has(.admin-sidebar) h3,
+body:has(.admin-sidebar) .section-title { color: var(--admin-ink) !important; }
+body:has(.admin-sidebar) p, body:has(.admin-sidebar) .text-muted { color: var(--admin-muted); }
+body:has(.admin-sidebar) .dashboard-header,
+body:has(.admin-sidebar) .page-header,
+body:has(.admin-sidebar) .page-heading,
+body:has(.admin-sidebar) .header-title {
+    color: var(--admin-ink) !important;
+    background: transparent !important;
+    border-color: var(--admin-line) !important;
+}
+body:has(.admin-sidebar) .header-title h1,
+body:has(.admin-sidebar) .dashboard-header h1 {
+    color: var(--admin-ink) !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
+    letter-spacing: -.025em;
+}
+body:has(.admin-sidebar) .brand-container { display: none !important; }
+
+body:has(.admin-sidebar) .stat-card,
+body:has(.admin-sidebar) .metric-card,
+body:has(.admin-sidebar) .card,
+body:has(.admin-sidebar) .content-card,
+body:has(.admin-sidebar) .form-card,
+body:has(.admin-sidebar) .report-card,
+body:has(.admin-sidebar) .table-container,
+body:has(.admin-sidebar) .table-wrapper,
+body:has(.admin-sidebar) .products-table-wrapper {
+    color: var(--admin-ink) !important;
+    background: var(--admin-card) !important;
+    border: 1px solid var(--admin-line) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--admin-shadow) !important;
+}
+body:has(.admin-sidebar) .stat-card { padding: 1.25rem !important; }
+body:has(.admin-sidebar) .stat-card::before { display: none !important; }
+body:has(.admin-sidebar) .stat-card:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(15,23,42,.08) !important; }
+body:has(.admin-sidebar) .card-title { color: var(--admin-muted) !important; }
+body:has(.admin-sidebar) .card-value { color: var(--admin-ink) !important; font-size: 1.85rem !important; }
+body:has(.admin-sidebar) .action-card { color: var(--admin-ink) !important; background: white !important; border: 1px solid var(--admin-line) !important; border-radius: 10px !important; }
+body:has(.admin-sidebar) .action-card:hover { background: #f8fafc !important; border-color: #bfdbfe !important; }
+body:has(.admin-sidebar) table { width: 100%; color: var(--admin-ink) !important; border-collapse: collapse; }
+body:has(.admin-sidebar) table thead th { color: #475569 !important; background: #f8fafc !important; font-size: .75rem; font-weight: 700; }
+body:has(.admin-sidebar) table td, body:has(.admin-sidebar) table th { padding: .8rem .9rem; border-color: var(--admin-line) !important; }
+body:has(.admin-sidebar) table tbody tr:hover { background: #f8fafc !important; }
+body:has(.admin-sidebar) input:not([type=checkbox]):not([type=radio]),
+body:has(.admin-sidebar) select, body:has(.admin-sidebar) textarea,
+body:has(.admin-sidebar) .form-control, body:has(.admin-sidebar) .form-input,
+body:has(.admin-sidebar) .search-input, body:has(.admin-sidebar) .search-bar {
+    min-height: 42px;
+    color: var(--admin-ink) !important;
+    background: white !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+}
+body:has(.admin-sidebar) input::placeholder, body:has(.admin-sidebar) textarea::placeholder { color: #94a3b8 !important; }
+body:has(.admin-sidebar) label, body:has(.admin-sidebar) .form-label { color: #475569 !important; }
+body:has(.admin-sidebar) .btn-add, body:has(.admin-sidebar) .btn-submit,
+body:has(.admin-sidebar) .btn-primary, body:has(.admin-sidebar) .btn-save {
+    color: white !important; background: var(--admin-blue) !important; border-color: var(--admin-blue) !important;
+}
+body:has(.admin-sidebar) .btn-cancel, body:has(.admin-sidebar) .btn-secondary, body:has(.admin-sidebar) .btn-back {
+    color: #334155 !important; background: white !important; border-color: #cbd5e1 !important;
+}
+body:has(.admin-sidebar) .alert-success { color: #166534 !important; background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+body:has(.admin-sidebar) .alert-warning { color: #9a3412 !important; background: #fff7ed !important; border-color: #fed7aa !important; }
+body:has(.admin-sidebar) .alert-error, body:has(.admin-sidebar) .alert-danger { color: #991b1b !important; background: #fef2f2 !important; border-color: #fecaca !important; }
+body:has(.admin-sidebar) .admin-sidebar-backdrop:not([hidden]) { background: rgba(15,23,42,.48); }
+
+/* Product management table: keep the light surface and all table content legible. */
+body:has(.admin-sidebar) .main-wrapper .stat-card {
+    background: #fff !important;
+    color: #1e293b !important;
+}
+body:has(.admin-sidebar) .main-wrapper .stat-info h3 { color: #0f172a !important; font-weight: 700; }
+body:has(.admin-sidebar) .main-wrapper .stat-info p { color: #475569 !important; }
+body:has(.admin-sidebar) .main-wrapper .search-input {
+    color: #0f172a !important;
+    background: #fff !important;
+    border-color: #cbd5e1 !important;
+}
+body:has(.admin-sidebar) .main-wrapper .search-input::placeholder { color: #64748b !important; opacity: 1; }
+body:has(.admin-sidebar) .main-wrapper .search-icon { color: #64748b !important; }
+body:has(.admin-sidebar) .main-wrapper .table-card {
+    min-width: 0;
+    background: #fff !important;
+    border-color: #e2e8f0 !important;
+}
+body:has(.admin-sidebar) .main-wrapper .table-responsive {
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+body:has(.admin-sidebar) .main-wrapper table.custom-table {
+    width: 100%;
+    min-width: 1120px;
+    table-layout: auto;
+    color: #1e293b !important;
+    background: #fff;
+    font-size: .82rem;
+}
+body:has(.admin-sidebar) .main-wrapper table.custom-table th {
+    color: #334155 !important;
+    background: #f8fafc !important;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+body:has(.admin-sidebar) .main-wrapper table.custom-table td {
+    color: #1e293b !important;
+    background: #fff;
+    overflow: visible;
+    text-overflow: clip;
+}
+body:has(.admin-sidebar) .main-wrapper table.custom-table tbody tr:hover td { background: #f8fafc !important; }
+body:has(.admin-sidebar) .main-wrapper .product-id {
+    color: #475569 !important;
+    background: #f1f5f9;
+}
+body:has(.admin-sidebar) .main-wrapper .product-name { color: #0f172a !important; font-weight: 600; }
+body:has(.admin-sidebar) .main-wrapper .badge-tag {
+    color: #475569 !important;
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+}
+body:has(.admin-sidebar) .main-wrapper .col-sup .badge-tag {
+    color: #334155 !important;
+    background: #f8fafc !important;
+}
+body:has(.admin-sidebar) .main-wrapper .price-text { color: #0f172a !important; font-weight: 600; }
+body:has(.admin-sidebar) .main-wrapper .stock-in {
+    color: #047857 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important;
+}
+body:has(.admin-sidebar) .main-wrapper .stock-low {
+    color: #c2410c !important; background: #fff7ed !important; border-color: #fed7aa !important;
+}
+body:has(.admin-sidebar) .main-wrapper .stock-out {
+    color: #b91c1c !important; background: #fef2f2 !important; border-color: #fecaca !important;
+}
+body:has(.admin-sidebar) .main-wrapper .desc-text { color: #475569 !important; }
+body:has(.admin-sidebar) .main-wrapper .btn-action {
+    color: #334155 !important; background: #f8fafc !important; border-color: #cbd5e1 !important;
+}
+body:has(.admin-sidebar) .main-wrapper .btn-action.edit:hover {
+    color: #fff !important; background: #2563eb !important; border-color: #2563eb !important;
+}
+body:has(.admin-sidebar) .main-wrapper .btn-action.delete { color: #b91c1c !important; }
+body:has(.admin-sidebar) .main-wrapper .btn-action.delete:hover {
+    color: #fff !important; background: #dc2626 !important; border-color: #dc2626 !important;
+}
+
+/* Category names inherit an explicit white page-level color on light table rows. */
+body:has(.admin-sidebar) .main-wrapper .category-name,
+body:has(.admin-sidebar) .main-wrapper table tbody tr:hover .category-name,
+body:has(.admin-sidebar) .main-wrapper .category-name:focus,
+body:has(.admin-sidebar) .main-wrapper .category-name:active {
+    color: #0f172a !important;
+    font-weight: 600;
+}
+
+@media (max-width: 992px) {
+    body:has(.admin-sidebar) { padding-top: 64px !important; }
+    body:has(.admin-sidebar) .admin-sidebar {
+        height: 100dvh !important;
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .2s ease, visibility .2s ease;
+    }
+    body:has(.admin-sidebar) .admin-sidebar.is-open { transform: translateX(0); visibility: visible; }
+    body:has(.admin-sidebar) .top-header-bar {
+        position: fixed !important; inset: 0 0 auto 0; width: 100%; height: 64px; min-height: 64px;
+        margin: 0 !important; padding: 0 1.25rem !important;
+    }
+    body:has(.admin-sidebar) .sidebar-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    body:has(.admin-sidebar) .main-wrapper,
+    body:has(.admin-sidebar) .main-content,
+    body:has(.admin-sidebar) .main-content-wrapper { margin: 0 !important; height: calc(100vh - 64px); padding: 1.4rem 1.25rem 2rem !important; }
+}
+@media (max-width: 560px) {
+    body:has(.admin-sidebar) .top-header-bar { padding: 0 .8rem !important; }
+    body:has(.admin-sidebar) .header-user-menu { gap: .5rem !important; }
+    body:has(.admin-sidebar) .header-profile-link .header-admin-name,
+    body:has(.admin-sidebar) .header-logout-link span { display: none; }
+    body:has(.admin-sidebar) .main-wrapper,
+    body:has(.admin-sidebar) .main-content,
+    body:has(.admin-sidebar) .main-content-wrapper { height: calc(100vh - 64px); padding: 1.1rem .85rem 1.6rem !important; }
+    body:has(.admin-sidebar) .table-responsive,
+    body:has(.admin-sidebar) .table-container,
+    body:has(.admin-sidebar) .table-wrapper,
+    body:has(.admin-sidebar) .products-table-wrapper { max-width: 100%; overflow-x: auto !important; }
+}
+
+/* Typography hierarchy: clear, consistent weights without changing layout. */
+:root { --font-body: 500; --font-medium: 500; --font-semibold: 600; --font-bold: 700; --font-family-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body, body *:not(i):not([class*="fa"]) { font-family: var(--font-family-ui) !important; }
+body { font-weight: var(--font-body); }
+body :is(p, li, small, .text-muted, .muted, .description, .helper-text, .form-text, .card-description) { font-weight: var(--font-body); }
+body :is(h1, .page-title, .page-header h1, .page-heading h1, .header-title h1, .dashboard-header h1) { font-weight: var(--font-bold) !important; }
+body :is(h2, h3, .card-title, .section-title, .stat-title, .metric-title) { font-weight: var(--font-semibold); }
+body :is(label, .form-label, table thead th, .badge, .status-badge, [class*="badge-"]) { font-weight: var(--font-semibold) !important; }
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-control, .form-input, .search-input, .search-bar) { font-weight: var(--font-medium) !important; }
+body :is(input, textarea)::placeholder { font-weight: 400 !important; }
+body :is(button, .btn, [class*="btn-"]) { font-weight: var(--font-semibold) !important; }
+body :is(table td, tbody td) { font-weight: var(--font-medium); }
+body :is(.sidebar-nav a, .sidebar-menu a, .nav-item, .nav-item a, .logout-link) { font-weight: var(--font-medium); }
+body :is(.sidebar-nav .active a, .sidebar-menu a.active, .nav-item.active, .nav-item.active a) { font-weight: var(--font-semibold) !important; }
+body :is(.stat-value, .card-value, .metric-value, .stat-number, .dashboard-number) { font-weight: var(--font-bold) !important; }
+body :is(footer, .footer, .footer *) { font-weight: 400 !important; }
+
+/* Stronger user requested typography scale. */
+:root { --font-body: 500; --font-medium: 500; --font-semibold: 600; --font-bold: 700; --font-family-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body { font-weight: 500 !important; }
+body :is(p, li, small, .text-muted, .muted, .description, .helper-text, .form-text, .card-description) { font-weight: 500 !important; }
+body :is(h1, .page-title, .page-header h1, .page-heading h1, .header-title h1, .dashboard-header h1) { font-weight: 700 !important; }
+body :is(h2, h3, .card-title, .section-title, .stat-title, .metric-title) { font-weight: 700 !important; }
+body :is(label, .form-label) { font-weight: 600 !important; }
+body :is(table thead th, .badge, .status-badge, [class*="badge-"]) { font-weight: 700 !important; }
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-control, .form-input, .search-input, .search-bar) { font-weight: 500 !important; }
+body :is(input, textarea)::placeholder { font-weight: 400 !important; }
+body :is(button, .btn, [class*="btn-"]) { font-weight: 700 !important; }
+body :is(table td, tbody td) { font-weight: 500 !important; }
+body :is(.sidebar-nav a, .sidebar-menu a, .nav-item, .nav-item a, .logout-link) { font-size: 15px !important; font-weight: 600 !important; }
+body :is(.sidebar-nav .active a, .sidebar-menu a.active, .nav-item.active, .nav-item.active a) { font-size: 15px !important; font-weight: 700 !important; }
+body :is(.stat-value, .card-value, .metric-value, .stat-number, .dashboard-number, .dashboard-stat-card strong) { font-weight: 800 !important; }
+body :is(footer, .footer, .footer *) { font-weight: 500 !important; }
+
+/* Match the stronger weights against page-specific component selectors. */
+body:has(.admin-sidebar) .admin-sidebar .nav-item a,
+body:has(.admin-sidebar) .admin-sidebar .logout-link { font-size: 15px !important; font-weight: 600 !important; }
+body:has(.admin-sidebar) .admin-sidebar .nav-item.active a { font-size: 15px !important; font-weight: 700 !important; }
+body:has(.user-shared-sidebar) .user-shared-sidebar .sidebar-menu a,
+body:has(.user-page-sidebar) .user-page-sidebar .nav-menu .nav-item { font-size: 15px !important; font-weight: 600 !important; }
+body:has(.user-shared-sidebar) .user-shared-sidebar .sidebar-menu a.active,
+body:has(.user-page-sidebar) .user-page-sidebar .nav-menu .nav-item.active { font-size: 15px !important; font-weight: 700 !important; }
+body .dashboard-sidebar-link { font-size: 15px !important; font-weight: 600 !important; }
+body .dashboard-sidebar-link.is-active { font-size: 15px !important; font-weight: 700 !important; }
+body:has(.user-page-sidebar) table th, body:has(.user-shared-sidebar) table th { font-weight: 700 !important; }
+body :is(.dashboard-stat-value, .dashboard-stat-card strong, .stock-donut-hole strong, .stat-value, .card-value, .metric-value, .stat-number, .dashboard-number) { font-weight: 800 !important; }

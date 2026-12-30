@@ -1,0 +1,191 @@
+/* Shared presentation layer for existing user-side pages. */
+:where(body:has(.user-page-sidebar), body:has(.user-shared-sidebar)) {
+    --ims-bg: #f8fafc !important;
+    --ims-surface: #ffffff !important;
+    --ims-surface-raised: #ffffff !important;
+    --ims-border: #e2e8f0 !important;
+    --ims-text: #0f172a !important;
+    --ims-secondary: #334155 !important;
+    --ims-muted: #64748b !important;
+    --ims-primary: #2563eb !important;
+    --ims-primary-hover: #1d4ed8 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    font-size: 14px;
+}
+:where(body:has(.user-page-sidebar), body:has(.user-shared-sidebar)) *,
+:where(body:has(.user-page-sidebar), body:has(.user-shared-sidebar)) *::before,
+:where(body:has(.user-page-sidebar), body:has(.user-shared-sidebar)) *::after { box-sizing: border-box; }
+
+body:has(.user-page-sidebar) .user-page-sidebar,
+body:has(.user-shared-sidebar) .user-shared-sidebar {
+    position: fixed !important; inset: 0 auto 0 0 !important; z-index: 1200 !important;
+    width: 250px !important; height: 100vh !important; min-height: 100vh;
+    padding: 24px 14px !important; overflow-y: auto;
+    background: #fff !important; border-right: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+}
+.user-shared-sidebar .sidebar-brand { display: flex; align-items: center; gap: 11px; padding: 0 5px 20px !important; margin: 0 !important; border-bottom: 1px solid #edf0f5 !important; }
+.user-shared-sidebar .sidebar-brand-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; color: #fff; background: #2563eb; font-size: 19px; }
+.user-shared-sidebar .sidebar-brand h2 { color: #172033 !important; font-size: 14px !important; letter-spacing: -.2px !important; }
+.user-shared-sidebar .sidebar-brand span { margin-top: 3px !important; color: #64748b !important; font-size: 11px !important; letter-spacing: 0 !important; text-transform: none !important; }
+.user-shared-sidebar .sidebar-menu { display: flex; flex-direction: column; gap: 0 !important; padding: 20px 0 0 !important; margin: 0; }
+.user-shared-sidebar .sidebar-menu li:last-child { margin-top: auto !important; padding-top: 14px; }
+.user-shared-sidebar .sidebar-menu a { display: flex; align-items: center; gap: 10px; height: 44px; min-height: 44px; margin-bottom: 4px; padding: 0 12px !important; border-radius: 8px !important; color: #334155 !important; font-size: 15px !important; font-weight: 500 !important; text-decoration: none; transition: all .2s ease; }
+.user-shared-sidebar .sidebar-menu a i { width: 20px; min-width: 20px; flex: 0 0 20px; margin-right: 0; color: #64748b !important; text-align: center; font-size: 16px; }
+.user-shared-sidebar .sidebar-menu a:not(.logout-btn):hover { color: #2563eb !important; background: #f1f5f9 !important; }
+.user-shared-sidebar .sidebar-menu a.active { color: #2563eb !important; background: #eff6ff !important; font-weight: 600 !important; }
+.user-shared-sidebar .sidebar-menu a.active i { color: #2563eb; }
+.user-shared-sidebar .sidebar-menu a.logout-btn { color: #b54747 !important; background: transparent !important; }
+.user-shared-sidebar .sidebar-menu a.logout-btn:hover { background: #fff5f5 !important; }
+/* Keep the legacy user page sidebar links as readable as the dashboard links. */
+.user-page-sidebar .nav-menu .nav-item:not([href="logout.php"]) { display: flex; align-items: center; gap: 10px; height: 44px; min-height: 44px; margin-bottom: 4px; padding: 0 12px; border-radius: 8px; color: #334155 !important; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px !important; font-weight: 500 !important; text-decoration: none; transition: all .2s ease; }
+.user-page-sidebar .nav-menu .nav-item:not([href="logout.php"]) i { width: 20px; min-width: 20px; flex: 0 0 20px; margin-right: 0; color: #64748b !important; text-align: center; font-size: 16px; }
+.user-page-sidebar .nav-menu .nav-item:not([href="logout.php"]):hover { color: #2563eb !important; background: #f1f5f9 !important; }
+.user-page-sidebar .nav-menu .nav-item.active { color: #2563eb !important; background: #eff6ff !important; font-weight: 600 !important; }
+.user-page-sidebar .nav-menu .nav-item.active i { color: #2563eb !important; }
+
+body:has(.user-page-sidebar) .main-content,
+body:has(.user-shared-sidebar) .main-content { display: flex !important; flex-direction: column; width: auto !important; min-width: 0; min-height: 100vh; height: auto !important; margin: 0 0 0 250px !important; padding: 0 !important; overflow: visible !important; background: #f8fafc !important; color: #0f172a !important; }
+.user-page-sidebar ~ .main-content .top-navbar { position: sticky; top: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding: 0 30px !important; background: #fff !important; border-bottom: 1px solid #e2e8f0 !important; backdrop-filter: none !important; }
+.user-page-sidebar ~ .main-content .breadcrumb { color: #64748b !important; font-size: 13px !important; }
+.user-page-sidebar ~ .main-content .breadcrumb span { color: #172033 !important; }
+.user-page-sidebar ~ .main-content .user-profile-badge { display: flex; align-items: center; gap: 9px; padding: 4px 10px 4px 4px; color: #334155 !important; background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 8px !important; }
+.user-page-sidebar ~ .main-content .avatar-circle { width: 32px; height: 32px; color: #1d4ed8 !important; background: #dbeafe !important; box-shadow: none !important; }
+.user-page-sidebar ~ .main-content .user-name-text { color: #334155 !important; font-size: 12px; }
+body:has(.user-page-sidebar) .dashboard-body { width: 100%; max-width: 1450px !important; margin: 0 auto; padding: 30px !important; }
+body:has(.user-shared-sidebar) .main-content { padding: 30px !important; }
+body:has(.user-shared-sidebar) .page-header { margin-bottom: 22px !important; }
+body:has(.user-page-sidebar) .page-title,
+body:has(.user-shared-sidebar) .page-header h1 { margin: 0; color: #172033 !important; font-size: 25px !important; font-weight: 700; letter-spacing: -.5px; }
+body:has(.user-page-sidebar) .page-header::after { display: block; margin-top: 6px; color: #64748b; font-size: 13px; content: "Review and manage your inventory information."; }
+body:has(.user-shared-sidebar) .breadcrumb { color: #64748b !important; }
+
+body:has(.user-page-sidebar) .table-container,
+body:has(.user-shared-sidebar) .products-table-wrapper,
+body:has(.user-page-sidebar) .report-card,
+body:has(.user-page-sidebar) .profile-container,
+body:has(.user-shared-sidebar) .products-table-wrapper { background: #fff !important; border: 1px solid #e2e8f0 !important; border-radius: 12px !important; box-shadow: 0 4px 15px rgba(15,23,42,.04) !important; }
+body:has(.user-page-sidebar) .table-container,
+body:has(.user-shared-sidebar) .products-table-wrapper { max-width: 100%; overflow-x: auto !important; }
+body:has(.user-page-sidebar) table,
+body:has(.user-shared-sidebar) table { width: 100%; min-width: 620px; border-collapse: collapse; color: #334155 !important; background: #fff !important; text-align: left; }
+body:has(.user-page-sidebar) table th, body:has(.user-shared-sidebar) table th { padding: 13px 16px !important; color: #475569 !important; background: #f8fafc !important; border-bottom: 1px solid #e2e8f0 !important; font-size: 11px !important; font-weight: 650 !important; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+body:has(.user-page-sidebar) table td, body:has(.user-shared-sidebar) table td { padding: 13px 16px !important; color: #334155 !important; background: #fff !important; border-bottom: 1px solid #e2e8f0 !important; font-size: 13px !important; vertical-align: middle; }
+body:has(.user-page-sidebar) table tbody tr:hover td, body:has(.user-shared-sidebar) table tbody tr:hover td { background: #f8fafc !important; }
+body:has(.user-page-sidebar) .empty-state { padding: 35px !important; color: #64748b !important; text-align: center; }
+body:has(.user-shared-sidebar) .products-table-wrapper { border-radius: 12px !important; }
+body:has(.user-shared-sidebar) .products-table { min-width: 720px; }
+body:has(.user-shared-sidebar) .products-table .badge { padding: 5px 9px; color: #334155 !important; background: #f1f5f9 !important; border-radius: 6px; font-size: 11px; }
+body:has(.user-shared-sidebar) .products-table .stock-badge { padding: 5px 9px; color: #15803d !important; background: #f0fdf4 !important; border-radius: 6px; font-size: 11px; }
+body:has(.user-page-sidebar) .qty-badge, body:has(.user-page-sidebar) .category-badge { padding: 5px 9px; color: #1d4ed8 !important; background: #eff6ff !important; border-radius: 6px; font-size: 11px; }
+body:has(.user-page-sidebar) .status-in { color: #15803d !important; background: #f0fdf4 !important; border: 1px solid #bbf7d0 !important; }
+body:has(.user-page-sidebar) .status-low { color: #b45309 !important; background: #fffbeb !important; border: 1px solid #fde68a !important; }
+body:has(.user-page-sidebar) .status-out { color: #b91c1c !important; background: #fef2f2 !important; border: 1px solid #fecaca !important; }
+body:has(.user-page-sidebar) .report-card { padding: 24px !important; }
+body:has(.user-page-sidebar) .report-info h3 { color: #172033 !important; font-size: 16px !important; }
+body:has(.user-page-sidebar) .report-info p { color: #64748b !important; }
+body:has(.user-page-sidebar) .report-icon-box { color: #2563eb !important; background: #eff6ff !important; border: 0 !important; }
+body:has(.user-page-sidebar) .btn-action { min-height: 40px; padding: 0 14px; color: #fff !important; background: #2563eb !important; border-radius: 8px !important; font-size: 12px; }
+body:has(.user-page-sidebar) .btn-action:hover { background: #1d4ed8 !important; }
+
+body:has(.user-page-sidebar) .profile-container { padding: 25px !important; }
+body:has(.user-page-sidebar) .profile-title { margin-bottom: 22px !important; color: #172033 !important; font-size: 22px !important; }
+body:has(.user-page-sidebar) .form-label { color: #334155 !important; font-size: 13px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; }
+body:has(.user-page-sidebar) .form-control,
+body:has(.user-shared-sidebar) .search-bar { min-height: 44px; padding: 10px 12px; color: #0f172a !important; background: #fff !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important; font: inherit !important; }
+body:has(.user-shared-sidebar) .search-bar { width: 100%; max-width: 440px; padding-left: 42px !important; }
+body:has(.user-page-sidebar) .form-control:focus, body:has(.user-shared-sidebar) .search-bar:focus { outline: 0; border-color: #2563eb !important; box-shadow: 0 0 0 3px rgba(37,99,235,.10) !important; }
+body:has(.user-page-sidebar) .form-control::placeholder, body:has(.user-shared-sidebar) .search-bar::placeholder { color: #94a3b8 !important; }
+body:has(.user-page-sidebar) .btn-submit { min-height: 42px; padding: 0 16px; color: #fff !important; background: #2563eb !important; border: 1px solid #2563eb !important; border-radius: 8px !important; font-size: 13px; }
+body:has(.user-page-sidebar) .btn-submit:hover { background: #1d4ed8 !important; }
+body:has(.user-page-sidebar) .alert-success { color: #15803d !important; background: #f0fdf4 !important; border: 1px solid #bbf7d0 !important; }
+body:has(.user-page-sidebar) .alert-error { color: #b91c1c !important; background: #fef2f2 !important; border: 1px solid #fecaca !important; }
+.user-nav-toggle { display: none; }
+
+/* Existing login, registration, and recovery pages already use the same light palette. */
+body:has(.login-card), body:has(.reset-card) { display: grid !important; place-items: center; min-height: 100vh !important; padding: 20px; background: #f8fafc !important; color: #0f172a !important; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; }
+.login-card, .reset-card { color: #0f172a; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 4px 15px rgba(15,23,42,.06); }
+.login-card .form-control, .reset-card .form-control { min-height: 46px; color: #0f172a !important; background: #fff !important; border: 1px solid #cbd5e1 !important; border-radius: 8px; }
+.login-card label, .reset-card label { color: #334155 !important; font-size: 13px; font-weight: 600; }
+.login-card .btn-submit, .reset-card .reset-submit { min-height: 44px; color: #fff !important; background: #2563eb !important; border-color: #2563eb !important; border-radius: 8px; }
+.login-card .btn-submit:hover, .reset-card .reset-submit:hover { background: #1d4ed8 !important; }
+.login-card .login-title, .reset-card h1 { color: #0f172a !important; }
+.login-card .login-subtitle, .reset-card .reset-intro { color: #64748b !important; }
+.login-card .alert-success, .reset-card .success-message { color: #15803d !important; background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+.login-card .alert-error, .reset-card .message { color: #b91c1c !important; background: #fef2f2 !important; border-color: #fecaca !important; }
+
+@media (max-width: 992px) {
+    body:has(.user-page-sidebar) .user-page-sidebar,
+    body:has(.user-shared-sidebar) .user-shared-sidebar { transform: translateX(-105%); visibility: hidden; transition: transform .2s ease, visibility .2s ease; }
+    body:has(.user-page-sidebar) .user-page-sidebar.is-open,
+    body:has(.user-shared-sidebar) .user-shared-sidebar.is-open { transform: translateX(0); visibility: visible; }
+    .user-sidebar-backdrop:not([hidden]) { position: fixed; inset: 0; z-index: 1190; display: block; background: rgba(15,23,42,.38); }
+    .user-nav-toggle { display: inline-flex !important; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; color: #475569; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
+    body:has(.user-page-sidebar) .main-content, body:has(.user-shared-sidebar) .main-content { margin-left: 0 !important; }
+}
+@media (max-width: 620px) {
+    .user-page-sidebar ~ .main-content .top-navbar { min-height: 62px; padding: 0 14px !important; }
+    .user-page-sidebar ~ .main-content .breadcrumb { font-size: 12px !important; }
+    .user-page-sidebar ~ .main-content .user-name-text { display: none; }
+    body:has(.user-page-sidebar) .dashboard-body, body:has(.user-shared-sidebar) .main-content { padding: 20px 14px !important; }
+    body:has(.user-page-sidebar) .reports-grid { grid-template-columns: 1fr !important; }
+    body:has(.user-shared-sidebar) .page-header h1 { font-size: 22px !important; }
+}
+@media (prefers-reduced-motion: reduce) { body:has(.user-page-sidebar) *, body:has(.user-shared-sidebar) * { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Typography hierarchy: clear, consistent weights without changing layout. */
+:root { --font-body: 500; --font-medium: 500; --font-semibold: 600; --font-bold: 700; --font-family-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body, body *:not(i):not([class*="fa"]) { font-family: var(--font-family-ui) !important; }
+body { font-weight: var(--font-body); }
+body :is(p, li, small, .text-muted, .muted, .description, .helper-text, .form-text, .card-description) { font-weight: var(--font-body); }
+body :is(h1, .page-title, .page-header h1, .page-heading h1, .header-title h1, .dashboard-header h1) { font-weight: var(--font-bold) !important; }
+body :is(h2, h3, .card-title, .section-title, .stat-title, .metric-title) { font-weight: var(--font-semibold); }
+body :is(label, .form-label, table thead th, .badge, .status-badge, [class*="badge-"]) { font-weight: var(--font-semibold) !important; }
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-control, .form-input, .search-input, .search-bar) { font-weight: var(--font-medium) !important; }
+body :is(input, textarea)::placeholder { font-weight: 400 !important; }
+body :is(button, .btn, [class*="btn-"]) { font-weight: var(--font-semibold) !important; }
+body :is(table td, tbody td) { font-weight: var(--font-medium); }
+body :is(.sidebar-nav a, .sidebar-menu a, .nav-item, .nav-item a, .logout-link) { font-weight: var(--font-medium); }
+body :is(.sidebar-nav .active a, .sidebar-menu a.active, .nav-item.active, .nav-item.active a) { font-weight: var(--font-semibold) !important; }
+body :is(.stat-value, .card-value, .metric-value, .stat-number, .dashboard-number) { font-weight: var(--font-bold) !important; }
+body :is(footer, .footer, .footer *) { font-weight: 400 !important; }
+
+/* Stronger user requested typography scale. */
+:root { --font-body: 500; --font-medium: 500; --font-semibold: 600; --font-bold: 700; --font-family-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body { font-weight: 500 !important; }
+body :is(p, li, small, .text-muted, .muted, .description, .helper-text, .form-text, .card-description) { font-weight: 500 !important; }
+body :is(h1, .page-title, .page-header h1, .page-heading h1, .header-title h1, .dashboard-header h1) { font-weight: 700 !important; }
+body :is(h2, h3, .card-title, .section-title, .stat-title, .metric-title) { font-weight: 700 !important; }
+body :is(label, .form-label) { font-weight: 600 !important; }
+body :is(table thead th, .badge, .status-badge, [class*="badge-"]) { font-weight: 700 !important; }
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-control, .form-input, .search-input, .search-bar) { font-weight: 500 !important; }
+body :is(input, textarea)::placeholder { font-weight: 400 !important; }
+body :is(button, .btn, [class*="btn-"]) { font-weight: 700 !important; }
+body :is(table td, tbody td) { font-weight: 500 !important; }
+body :is(.sidebar-nav a, .sidebar-menu a, .nav-item, .nav-item a, .logout-link) { font-size: 15px !important; font-weight: 600 !important; }
+body :is(.sidebar-nav .active a, .sidebar-menu a.active, .nav-item.active, .nav-item.active a) { font-size: 15px !important; font-weight: 700 !important; }
+body :is(.stat-value, .card-value, .metric-value, .stat-number, .dashboard-number, .dashboard-stat-card strong) { font-weight: 800 !important; }
+body :is(footer, .footer, .footer *) { font-weight: 500 !important; }
+
+/* Match the stronger weights against page-specific component selectors. */
+body:has(.admin-sidebar) .admin-sidebar .nav-item a,
+body:has(.admin-sidebar) .admin-sidebar .logout-link { font-size: 15px !important; font-weight: 600 !important; }
+body:has(.admin-sidebar) .admin-sidebar .nav-item.active a { font-size: 15px !important; font-weight: 700 !important; }
+body:has(.user-shared-sidebar) .user-shared-sidebar .sidebar-menu a,
+body:has(.user-page-sidebar) .user-page-sidebar .nav-menu .nav-item { font-size: 15px !important; font-weight: 600 !important; }
+body:has(.user-shared-sidebar) .user-shared-sidebar .sidebar-menu a.active,
+body:has(.user-page-sidebar) .user-page-sidebar .nav-menu .nav-item.active { font-size: 15px !important; font-weight: 700 !important; }
+body .dashboard-sidebar-link { font-size: 15px !important; font-weight: 600 !important; }
+body .dashboard-sidebar-link.is-active { font-size: 15px !important; font-weight: 700 !important; }
+body:has(.user-page-sidebar) table th, body:has(.user-shared-sidebar) table th { font-weight: 700 !important; }
+body :is(.dashboard-stat-value, .dashboard-stat-card strong, .stock-donut-hole strong, .stat-value, .card-value, .metric-value, .stat-number, .dashboard-number) { font-weight: 800 !important; }
